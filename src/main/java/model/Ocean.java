@@ -33,4 +33,47 @@ public class Ocean {
         }
         System.out.println();
     }
+
+    private boolean isValidCoordinates(int r, int c){
+        return r >= 0 && r < 10 && c >= 0 && c < 10;
+    }
+
+    private boolean placementIsWithinBounds(int r, int c, int length, int horizontal){
+        if(horizontal == 1){
+            return c + length <= 10;
+        }
+        return r + length <= 10;
+    }
+
+    private boolean isPathClear(int r, int c, int length, int horizontal){
+        for(int i = 0; i < length; i++){
+            int row = (horizontal == 1) ? r : r + i;
+            int col = (horizontal == 1) ? c + i : c;
+
+            if(grid[row][col] == '~') return false;
+        }
+        return true;
+    }
+
+    private void drawShipOnGrid(int r, int c, int length, boolean isHorizontal, char symbol){
+        for(int i = 0; i < length; i++){
+            if(isHorizontal) grid[r][c+i] = symbol;
+            else grid[r+i][c] = symbol;
+        }
+    }
+
+    public boolean placeShip(int r, int c, int horizontal, ShipType shipType){
+        int shipLength = shipType.getLength();
+
+        if(!isValidCoordinates(r, c)) return false;
+
+        if(!placementIsWithinBounds(r, c, shipLength, horizontal)) return false;
+
+        if(!isPathClear(r, c, shipLength, horizontal)) return false;
+
+        char id = (char) ('0' + shipType.ordinal());
+
+        drawShipOnGrid(r, c, shipLength, (horizontal == 1), id);
+        return true;
+    }
 }
