@@ -1,4 +1,89 @@
 package ui;
 
+import model.Ocean;
+import model.Player;
+import model.Ship;
+import model.ShipType;
+
+import java.util.Scanner;
+
 public class UserInterface {
+    private Scanner scanner;
+
+    public UserInterface(Scanner scanner){
+        this.scanner = scanner;
+    }
+
+    public void printGreetings(){
+        System.out.println("=======================================================");
+        System.out.println("========== WELCOME TO THE CLI BATTLESHIP GAME =========");
+        System.out.println("=======================================================");
+    }
+
+    public void askToPlaceShips(Player human){
+        Ocean humanOcean = human.getMyOcean();
+
+        for(Ship ship : human.getFleet()){
+            ShipType shipType = ship.getShipType();
+            humanOcean.printGrid();
+
+            boolean placed = false;
+            while(!placed){
+                System.out.println("Enter the coordinates for your " + shipType.name() + ". Format: [ROW, COLUMN, TRUE/FALSE(HORIZONTAL)]");
+                String input = scanner.nextLine();
+                int[] values = convertIntoRowAndColumn(input);
+                if(humanOcean.placeShip(values[0], values[1], values[2], shipType)) placed = true;
+                else System.out.println("ERROR: Invalid placement, try again");
+            }
+        }
+    }
+
+    private int[] convertIntoRowAndColumn(String input) {
+        String[] parts = input.split(",");
+        int[] coords = new int[3];
+
+        int row;
+        int col;
+        boolean horizontal;
+
+        try{
+            row = Integer.parseInt(parts[0].trim());
+            col = Integer.parseInt(parts[1].trim());
+            horizontal = Boolean.parseBoolean(parts[2].trim());
+
+            int orientation = (horizontal) ? 1 : 0;
+
+            coords[0] = row;
+            coords[1] = col;
+            coords[2] = orientation;
+        } catch (NumberFormatException e){
+            System.out.println(e.getMessage());
+        } catch(Exception e){
+            System.out.println(e.getMessage());
+        }
+        return coords;
+    }
+
+    public int[] askForCoodinates() {
+        System.out.println("Enter a coordinate. Format [x,y]");
+        String input = scanner.nextLine();
+        return cleanCoordinateInput(input);
+    }
+
+    private int[] cleanCoordinateInput(String input) {
+        int[] coords = new int[2];
+
+        String[] parts = input.split(",");
+
+        try {
+            coords[0] = Integer.parseInt(parts[0].trim());
+            coords[1] = Integer.parseInt(parts[1].trim());
+        } catch (NumberFormatException e) {
+            System.out.println(e.getMessage());
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        return coords;
+    }
 }
