@@ -76,4 +76,13 @@ public class Ocean {
         drawShipOnGrid(r, c, shipLength, (horizontal == 1), id);
         return true;
     }
+
+    public char getSymbolAtIndex(int r, int c){
+        return grid[r][c];
+    }
+
+    public void setSymbolAtIndex(int r, int c, char symbol){
+        if(!isValidCoordinates(r, c)) return;
+        grid[r][c] = symbol;
+    }
 }

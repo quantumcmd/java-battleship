@@ -86,4 +86,27 @@ public class UserInterface {
 
         return coords;
     }
+
+    public void printSideBySideBoard(Ocean myOcean, Ocean trackingOcean) {
+        System.out.println("        MY FLEET                    TRACKING RADAR");
+
+        System.out.println("   0 1 2 3 4 5 6 7 8 9          0 1 2 3 4 5 6 7 8 9");
+
+        for (int r = 0; r < 10; r++) {
+
+            System.out.print(r + "  ");
+            for (int c = 0; c < 10; c++) {
+                System.out.print(myOcean.getSymbolAtIndex(r, c) + " ");
+            }
+
+            System.out.print("      ");
+
+            System.out.print(r + "  ");
+            for (int c = 0; c < 10; c++) {
+                System.out.print(trackingOcean.getSymbolAtIndex(r, c) + " ");
+            }
+            System.out.println();
+        }
+        System.out.println();
+    }
 }
