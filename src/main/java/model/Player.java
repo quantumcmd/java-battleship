@@ -44,4 +44,24 @@ public class Player {
         }
         return true;
     }
+
+    public AttackResult receiveAttack(int r, int c){
+        if(!isValidCoordinates(r, c)) return AttackResult.INVALID;
+
+        char symbol = myOcean.getSymbolAtIndex(r, c);
+        if(symbol >= '0' && symbol <= '4'){
+            myOcean.setSymbolAtIndex(r, c, 'X');
+            int shipIndex = symbol - '0';
+            fleet[shipIndex].takeHit();
+            return AttackResult.HIT;
+        } else if(symbol == '~'){
+            myOcean.setSymbolAtIndex(r, c, 'S');
+            return AttackResult.MISS;
+        }
+        return AttackResult.ALREADY_SHOT;
+    }
+
+    private boolean isValidCoordinates(int r, int c){
+        return r >= 0 && r < 10 && c >= 0 && c < 10;
+    }
 }
