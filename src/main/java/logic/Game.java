@@ -23,7 +23,16 @@ public class Game {
     public void gameLoop(){
         while(!human.hasLost() && !bot.hasLost()){
             humanTurn();
+
+            if(bot.hasLost()) break;
+
+            botTurn();
         }
+
+        if(human.hasLost())
+            System.out.println("DEFEAT! The bot destroyed your fleet");
+        else
+            System.out.println("VICTORY! You destroyed the bot!");
     }
 
     private void humanTurn() {
@@ -53,6 +62,27 @@ public class Game {
                     System.out.println("Those coordinates are off the map. Try again!");
                     break;
             }
+        }
+    }
+
+    private void botTurn(){
+        System.out.println("\n=== Bot is firing... ===");
+
+        try{
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+
+        int[] botAttack = bot.generateRandCoords();
+        AttackResult botResult = human.receiveAttack(botAttack[0], botAttack[1]);
+
+        if(botResult == AttackResult.HIT){
+            System.out.println("WARNING! Bot hit your ship at (" + botAttack[0] + ", " + botAttack[1] + ")");
+            bot.recordShot(botAttack[0], botAttack[1], true);
+        } else if(botResult == AttackResult.MISS){
+            System.out.println("PHEW! The bot missed");
+            bot.recordShot(botAttack[0], botAttack[1], false);
         }
     }
 }
