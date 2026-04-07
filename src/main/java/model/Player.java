@@ -64,4 +64,9 @@ public class Player {
     private boolean isValidCoordinates(int r, int c){
         return r >= 0 && r < 10 && c >= 0 && c < 10;
     }
+
+    public void recordShot(int r, int c, boolean wasHit){
+        char symbol = (wasHit) ? 'X' : 'S';
+        trackingOcean.setSymbolAtIndex(r, c, symbol);
+    }
 }
