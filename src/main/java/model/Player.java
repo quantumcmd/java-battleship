@@ -37,4 +37,11 @@ public class Player {
     public Ocean getTrackingOcean() {
         return trackingOcean;
     }
+
+    public boolean hasLost(){
+        for(Ship ship : fleet){
+            if(!ship.isSunk()) return false;
+        }
+        return true;
+    }
 }

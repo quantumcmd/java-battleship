@@ -87,7 +87,7 @@ public class UserInterface {
         return coords;
     }
 
-    public void printSideBySideBoard(Ocean myOcean, Ocean trackingOcean) {
+    public void printBoardsSideBySide(Ocean myOcean, Ocean trackingOcean) {
         System.out.println("        MY FLEET                    TRACKING RADAR");
 
         System.out.println("   0 1 2 3 4 5 6 7 8 9          0 1 2 3 4 5 6 7 8 9");
