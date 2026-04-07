@@ -4,7 +4,6 @@ import java.util.Random;
 
 public class Bot extends Player{
     Random random;
-    private static int tries = 0;
 
     public Bot(){
         super("Machine");

@@ -27,7 +27,7 @@ public class Ocean {
         for(int i = 0; i < grid.length; i++){
             System.out.print(i + " ");
             for(int j = 0; j < grid[i].length; j++){
-                System.out.println(grid[i][j] + " ");
+                System.out.print(grid[i][j] + " ");
             }
             System.out.println();
         }
@@ -50,7 +50,7 @@ public class Ocean {
             int row = (horizontal == 1) ? r : r + i;
             int col = (horizontal == 1) ? c + i : c;
 
-            if(grid[row][col] == '~') return false;
+            if(grid[row][col] != '~') return false;
         }
         return true;
     }

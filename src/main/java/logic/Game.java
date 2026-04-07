@@ -17,7 +17,9 @@ public class Game {
     }
 
     public void start() {
-
+        ui.printGreetings();
+        ui.askToPlaceShips(this.human);
+        gameLoop();
     }
 
     public void gameLoop(){

@@ -8,7 +8,7 @@ import model.ShipType;
 import java.util.Scanner;
 
 public class UserInterface {
-    private Scanner scanner;
+    private final Scanner scanner;
 
     public UserInterface(Scanner scanner){
         this.scanner = scanner;
@@ -36,6 +36,7 @@ public class UserInterface {
                 else System.out.println("ERROR: Invalid placement, try again");
             }
         }
+        humanOcean.printGrid();
     }
 
     private int[] convertIntoRowAndColumn(String input) {
