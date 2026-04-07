@@ -26,4 +26,21 @@ public class Bot extends Player{
             }
         }
     }
+
+    public int[] generateRandCoords(){
+        int[] coords = new int[2];
+        boolean validShot = false;
+
+        while(!validShot){
+            int x = random.nextInt(10);
+            int y = random.nextInt(10);
+
+            if(super.getTrackingOcean().getSymbolAtIndex(x, y) == '~'){
+                coords[0] = x;
+                coords[1] = y;
+                validShot = true;
+            }
+        }
+        return coords;
+    }
 }
