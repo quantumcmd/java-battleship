@@ -9,6 +9,8 @@ public class Game {
     private UserInterface ui;
     private Player human;
     private Bot bot;
+    private final int sinkPoints = 50;
+    private final int hitPoints = 10;
 
     public Game(UserInterface ui){
         this.ui = ui;
@@ -26,9 +28,11 @@ public class Game {
         while(!human.hasLost() && !bot.hasLost()){
             humanTurn();
 
+            printScores();
             if(bot.hasLost()) break;
 
             botTurn();
+            printScores();
         }
 
         if(human.hasLost())
@@ -47,8 +51,15 @@ public class Game {
 
             AttackResult result = bot.receiveAttack(humanAttack[0], humanAttack[1]);
             switch (result){
+                case SUNK:
+                    System.out.println("SHIP SUNK!");
+                    human.addScore(sinkPoints);
+                    human.recordShot(humanAttack[0], humanAttack[1], true);
+                    validTurn = true;
+                    break;
                 case HIT:
                     System.out.println("BOOM! Direct Hit!");
+                    human.addScore(hitPoints);
                     human.recordShot(humanAttack[0], humanAttack[1], true);
                     validTurn = true;
                     break;
@@ -79,12 +90,21 @@ public class Game {
         int[] botAttack = bot.generateRandCoords();
         AttackResult botResult = human.receiveAttack(botAttack[0], botAttack[1]);
 
-        if(botResult == AttackResult.HIT){
+        if(botResult == AttackResult.SUNK){
+            System.out.println("WARNING! Bot has sunk your ship at (" + botAttack[0] + ", " + botAttack[1] + ")");
+            bot.recordShot(botAttack[0], botAttack[1], true);
+            bot.addScore(sinkPoints);
+        } else if(botResult == AttackResult.HIT){
             System.out.println("WARNING! Bot hit your ship at (" + botAttack[0] + ", " + botAttack[1] + ")");
             bot.recordShot(botAttack[0], botAttack[1], true);
+            bot.addScore(hitPoints);
         } else if(botResult == AttackResult.MISS){
             System.out.println("PHEW! The bot missed");
             bot.recordShot(botAttack[0], botAttack[1], false);
         }
+    }
+
+    private void printScores(){
+        System.out.println("=== YOUR SCORE: " + human.getScore() + " ::: BOT'S SCORE: " + bot.getScore() + " ===");
     }
 }

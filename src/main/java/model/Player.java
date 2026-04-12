@@ -5,6 +5,7 @@ public class Player {
     private Ocean myOcean;
     private Ocean trackingOcean;
     private Ship[] fleet;
+    private int score;
 
     public Player(String name){
         this.name = name;
@@ -12,6 +13,7 @@ public class Player {
         this.myOcean = new Ocean();
         this.trackingOcean = new Ocean();
         initFleet();
+        this.score = 0;
     }
 
     public String getName(){
@@ -53,7 +55,12 @@ public class Player {
             myOcean.setSymbolAtIndex(r, c, 'X');
             int shipIndex = symbol - '0';
             fleet[shipIndex].takeHit();
-            return AttackResult.HIT;
+
+            Ship sh = fleet[shipIndex];
+            if(sh.isSunk())
+                return AttackResult.SUNK;
+            else
+                return AttackResult.HIT;
         } else if(symbol == '~'){
             myOcean.setSymbolAtIndex(r, c, 'S');
             return AttackResult.MISS;
@@ -68,5 +75,13 @@ public class Player {
     public void recordShot(int r, int c, boolean wasHit){
         char symbol = (wasHit) ? 'X' : 'S';
         trackingOcean.setSymbolAtIndex(r, c, symbol);
+    }
+
+    public int getScore(){
+        return this.score;
+    }
+
+    public void addScore(int points){
+        score += points;
     }
 }
