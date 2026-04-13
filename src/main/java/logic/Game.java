@@ -88,7 +88,7 @@ public class Game {
             throw new RuntimeException(e);
         }
 
-        int[] botAttack = bot.generateRandCoords();
+        int[] botAttack = bot.coordsBasedOnDifficulty();
         AttackResult botResult = human.receiveAttack(botAttack[0], botAttack[1]);
 
         if(botResult == AttackResult.SUNK){

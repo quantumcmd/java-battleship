@@ -31,7 +31,7 @@ public class Bot extends Player{
         }
     }
 
-    public int[] generateRandCoords(){
+    private int[] generateRandCoords(){
         int[] coords = new int[2];
         boolean validShot = false;
 
