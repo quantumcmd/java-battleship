@@ -2,6 +2,7 @@ package logic;
 
 import model.AttackResult;
 import model.Bot;
+import model.Difficulty;
 import model.Player;
 import ui.UserInterface;
 
@@ -15,7 +16,7 @@ public class Game {
     public Game(UserInterface ui){
         this.ui = ui;
         this.human = new Player("Human");
-        this.bot = new Bot();
+        this.bot = new Bot(Difficulty.EASY);
     }
 
     public void start() {
