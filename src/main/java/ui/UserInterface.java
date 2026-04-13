@@ -1,9 +1,6 @@
 package ui;
 
-import model.Ocean;
-import model.Player;
-import model.Ship;
-import model.ShipType;
+import model.*;
 
 import java.util.Scanner;
 
@@ -109,5 +106,18 @@ public class UserInterface {
             System.out.println();
         }
         System.out.println();
+    }
+
+    public Difficulty askForDifficulty(){
+        System.out.println("What level of difficulty do you want the bot?");
+        System.out.println("[1] -> EASY ; [2] -> HARD");
+        try{
+            int input = Integer.parseInt(scanner.nextLine().trim());
+            if(input == 2)
+                return Difficulty.HARD;
+        } catch(Exception e){
+            System.out.println("ERROR: " + e.getMessage() + ".\nDefaulting to EASY...");
+        }
+        return Difficulty.EASY;
     }
 }

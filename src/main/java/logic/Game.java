@@ -16,7 +16,7 @@ public class Game {
     public Game(UserInterface ui){
         this.ui = ui;
         this.human = new Player("Human");
-        this.bot = new Bot(Difficulty.EASY);
+        this.bot = new Bot(ui.askForDifficulty());
     }
 
     public void start() {
@@ -95,10 +95,12 @@ public class Game {
             System.out.println("WARNING! Bot has sunk your ship at (" + botAttack[0] + ", " + botAttack[1] + ")");
             bot.recordShot(botAttack[0], botAttack[1], true);
             bot.addScore(sinkPoints);
+            bot.clearHistory();
         } else if(botResult == AttackResult.HIT){
             System.out.println("WARNING! Bot hit your ship at (" + botAttack[0] + ", " + botAttack[1] + ")");
             bot.recordShot(botAttack[0], botAttack[1], true);
             bot.addScore(hitPoints);
+            bot.registerHit(botAttack[0], botAttack[1]);
         } else if(botResult == AttackResult.MISS){
             System.out.println("PHEW! The bot missed");
             bot.recordShot(botAttack[0], botAttack[1], false);
