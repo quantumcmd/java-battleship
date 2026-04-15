@@ -9,6 +9,7 @@ public class Bot extends Player{
     private ArrayList<int[]> targetsToCheck;
     private int[] firstHit;
     private Boolean isTargetingHorizontal;
+    public static final int BOARD_SIZE = 10;
 
     public Bot(Difficulty difficulty){
         super("Machine");
@@ -26,8 +27,8 @@ public class Bot extends Player{
 
             while(!placed){
                 ShipType shipType = ship.getShipType();
-                int row = random.nextInt(10);
-                int col = random.nextInt(10);
+                int row = random.nextInt(BOARD_SIZE);
+                int col = random.nextInt(BOARD_SIZE);
                 int bool = random.nextInt(2);
 
                 if(super.getMyOcean().placeShip(row, col, bool, shipType)) placed = true;
@@ -40,8 +41,8 @@ public class Bot extends Player{
         boolean validShot = false;
 
         while(!validShot){
-            int x = random.nextInt(10);
-            int y = random.nextInt(10);
+            int x = random.nextInt(BOARD_SIZE);
+            int y = random.nextInt(BOARD_SIZE);
 
             if(super.getTrackingOcean().getSymbolAtIndex(x, y) == '~'){
                 coords[0] = x;
@@ -88,7 +89,7 @@ public class Bot extends Player{
     }
 
     private boolean isWithinBounds(int r, int c){
-        return r >= 0 && r < 10 && c >= 0 && c < 10;
+        return r >= 0 && r < BOARD_SIZE && c >= 0 && c < BOARD_SIZE;
     }
 
     public int[] coordsBasedOnDifficulty(){

@@ -4,9 +4,10 @@ import java.util.Arrays;
 
 public class Ocean {
     private final char[][] grid;
+    public static final int BOARD_SIZE = 10;
 
     public Ocean(){
-        this.grid = new char[10][10];
+        this.grid = new char[BOARD_SIZE][BOARD_SIZE];
         fillWithWater();
     }
 
@@ -35,14 +36,14 @@ public class Ocean {
     }
 
     private boolean isValidCoordinates(int r, int c){
-        return r >= 0 && r < 10 && c >= 0 && c < 10;
+        return r >= 0 && r < BOARD_SIZE && c >= 0 && c < BOARD_SIZE;
     }
 
     private boolean placementIsWithinBounds(int r, int c, int length, int horizontal){
         if(horizontal == 1){
-            return c + length <= 10;
+            return c + length <= BOARD_SIZE;
         }
-        return r + length <= 10;
+        return r + length <= BOARD_SIZE;
     }
 
     private boolean isPathClear(int r, int c, int length, int horizontal){

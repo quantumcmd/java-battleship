@@ -6,6 +6,7 @@ import java.util.Scanner;
 
 public class UserInterface {
     private final Scanner scanner;
+    public static final int BOARD_SIZE = 10;
 
     public UserInterface(Scanner scanner){
         this.scanner = scanner;
@@ -90,17 +91,17 @@ public class UserInterface {
 
         System.out.println("   0 1 2 3 4 5 6 7 8 9          0 1 2 3 4 5 6 7 8 9");
 
-        for (int r = 0; r < 10; r++) {
+        for (int r = 0; r < BOARD_SIZE; r++) {
 
             System.out.print(r + "  ");
-            for (int c = 0; c < 10; c++) {
+            for (int c = 0; c < BOARD_SIZE; c++) {
                 System.out.print(myOcean.getSymbolAtIndex(r, c) + " ");
             }
 
             System.out.print("      ");
 
             System.out.print(r + "  ");
-            for (int c = 0; c < 10; c++) {
+            for (int c = 0; c < BOARD_SIZE; c++) {
                 System.out.print(trackingOcean.getSymbolAtIndex(r, c) + " ");
             }
             System.out.println();

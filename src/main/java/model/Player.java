@@ -6,6 +6,7 @@ public class Player {
     private Ocean trackingOcean;
     private Ship[] fleet;
     private int score;
+    public static final int BOARD_SIZE = 10;
 
     public Player(String name){
         this.name = name;
@@ -69,7 +70,7 @@ public class Player {
     }
 
     private boolean isValidCoordinates(int r, int c){
-        return r >= 0 && r < 10 && c >= 0 && c < 10;
+        return r >= 0 && r < BOARD_SIZE && c >= 0 && c < BOARD_SIZE;
     }
 
     public void recordShot(int r, int c, boolean wasHit){
