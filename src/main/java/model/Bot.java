@@ -7,6 +7,8 @@ public class Bot extends Player{
     Random random;
     private Difficulty difficulty;
     private ArrayList<int[]> targetsToCheck;
+    private int[] firstHit;
+    private Boolean isTargetingHorizontal;
 
     public Bot(Difficulty difficulty){
         super("Machine");
@@ -14,6 +16,8 @@ public class Bot extends Player{
         this.difficulty = difficulty;
         this.targetsToCheck = new ArrayList<>();
         placeShips();
+        this.firstHit = null;
+        this.isTargetingHorizontal = null;
     }
 
     private void placeShips(){
@@ -49,10 +53,38 @@ public class Bot extends Player{
     }
 
     public void registerHit(int r, int c){
-        if(isWithinBounds(r-1, c)) targetsToCheck.add(new int[]{r-1, c});
-        if(isWithinBounds(r, c+1)) targetsToCheck.add(new int[]{r, c+1});
-        if(isWithinBounds(r+1, c)) targetsToCheck.add(new int[]{r+1, c});
-        if(isWithinBounds(r, c-1)) targetsToCheck.add(new int[]{r, c-1});
+
+        if(firstHit == null){// 1. First time the ship is hit
+            firstHit = new int[]{r, c};
+            isTargetingHorizontal = null;
+
+            if(isWithinBounds(r-1, c)) targetsToCheck.add(new int[]{r-1, c});
+            if(isWithinBounds(r, c+1)) targetsToCheck.add(new int[]{r, c+1});
+            if(isWithinBounds(r+1, c)) targetsToCheck.add(new int[]{r+1, c});
+            if(isWithinBounds(r, c-1)) targetsToCheck.add(new int[]{r, c-1});
+        } else{
+            if(r == firstHit[0])
+                isTargetingHorizontal = true;
+            else if(r == firstHit[1])
+                isTargetingHorizontal = false;
+
+            ArrayList<int[]> filteredTargets = new ArrayList<>();
+            for(int[] target : targetsToCheck){
+                if(isTargetingHorizontal && target[0] == firstHit[0])
+                    filteredTargets.add(target);
+                else if(!isTargetingHorizontal && target[1] == firstHit[1])
+                    filteredTargets.add(target);
+            }
+            targetsToCheck = filteredTargets;
+            if(isTargetingHorizontal){
+                if(isWithinBounds(r, c+1)) targetsToCheck.add(new int[]{r, c+1});
+                if(isWithinBounds(r, c-1)) targetsToCheck.add(new int[]{r, c-1});
+            } else{
+                if(isWithinBounds(r-1, c)) targetsToCheck.add(new int[]{r-1, c});
+                if(isWithinBounds(r+1, c)) targetsToCheck.add(new int[]{r+1, c});
+            }
+        }
+
     }
 
     private boolean isWithinBounds(int r, int c){
@@ -74,6 +106,8 @@ public class Bot extends Player{
 
     public void clearHistory(){
         this.targetsToCheck.clear();
+        this.firstHit = null;
+        this.isTargetingHorizontal = null;
     }
 
 }
