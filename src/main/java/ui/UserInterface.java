@@ -23,18 +23,20 @@ public class UserInterface {
 
         for(Ship ship : human.getFleet()){
             ShipType shipType = ship.getShipType();
-            humanOcean.printGrid();
+            printOcean(humanOcean, true);
 
             boolean placed = false;
             while(!placed){
                 System.out.println("Enter the coordinates for your " + shipType.name() + ". Format: [ROW, COLUMN, TRUE/FALSE(HORIZONTAL)]");
                 String input = scanner.nextLine();
                 int[] values = convertIntoRowAndColumn(input);
-                if(humanOcean.placeShip(values[0], values[1], values[2], shipType)) placed = true;
+                if(humanOcean.placeShip(values[0], values[1], shipType.getLength(), 
+                        values[2], ship)) placed = true;
+
                 else System.out.println("ERROR: Invalid placement, try again");
             }
         }
-        humanOcean.printGrid();
+        printOcean(humanOcean, true);
     }
 
     private int[] convertIntoRowAndColumn(String input) {
@@ -95,14 +97,14 @@ public class UserInterface {
 
             System.out.print(r + "  ");
             for (int c = 0; c < BOARD_SIZE; c++) {
-                System.out.print(myOcean.getSymbolAtIndex(r, c) + " ");
+                System.out.print(getTileChar(myOcean.getTileAtIndex(r, c), false) + " ");
             }
 
             System.out.print("      ");
 
             System.out.print(r + "  ");
             for (int c = 0; c < BOARD_SIZE; c++) {
-                System.out.print(trackingOcean.getSymbolAtIndex(r, c) + " ");
+                System.out.print(getTileChar(myOcean.getTileAtIndex(r, c), true) + " ");
             }
             System.out.println();
         }
@@ -120,5 +122,28 @@ public class UserInterface {
             System.out.println("ERROR: " + e.getMessage() + ".\nDefaulting to EASY...");
         }
         return Difficulty.EASY;
+    }
+
+    private char getTileChar(Tile tile, boolean hideUnbombedShips){
+        if(tile.isBombed() && tile.getShip() != null)
+            return 'X';
+        else if(tile.isBombed() && tile.getShip() == null)
+            return 'S';
+        else if(!tile.isBombed() && tile.getShip() != null && !hideUnbombedShips)
+            return (char) ('0' + tile.getShip().getShipType().ordinal());
+        return '~';
+    }
+
+    public void printOcean(Ocean ocean, boolean hideUnbombedShip){
+        System.out.println("   0 1 2 3 4 5 6 7 8 9");
+        for(int r = 0; r < ocean.getOceanLength(); r++){
+            System.out.print(r + "  ");
+            for(int c = 0; c < ocean.getOceanLength(); c++){
+                Tile tile = ocean.getTileAtIndex(r, c);
+                System.out.print(getTileChar(tile, hideUnbombedShip));
+            }
+            System.out.println();
+        }
+        System.out.println();
     }
 }
