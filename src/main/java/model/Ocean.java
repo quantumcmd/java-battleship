@@ -3,17 +3,19 @@ package model;
 import java.util.Arrays;
 
 public class Ocean {
-    private final char[][] grid;
+    private final Tile[][] grid;
     public static final int BOARD_SIZE = 10;
 
     public Ocean(){
-        this.grid = new char[BOARD_SIZE][BOARD_SIZE];
+        this.grid = new Tile[BOARD_SIZE][BOARD_SIZE];
         fillWithWater();
     }
 
     private void fillWithWater(){
-        for(char[] cell : grid){
-            Arrays.fill(cell, '~');
+        for(int i = 0; i < grid.length; i++){
+            for(int j = 0; j < grid[i].length; j++){
+                grid[i][j] = new Tile();
+            }
         }
     }
 
@@ -51,39 +53,31 @@ public class Ocean {
             int row = (horizontal == 1) ? r : r + i;
             int col = (horizontal == 1) ? c + i : c;
 
-            if(grid[row][col] != '~') return false;
+            if(grid[row][col].getShip() != null) return false;
         }
         return true;
     }
 
-    private void drawShipOnGrid(int r, int c, int length, boolean isHorizontal, char symbol){
+    private void drawShipOnGrid(int r, int c, int length, boolean isHorizontal, Ship ship){
         for(int i = 0; i < length; i++){
-            if(isHorizontal) grid[r][c+i] = symbol;
-            else grid[r+i][c] = symbol;
+            if(isHorizontal) grid[r][c+i].setShip(ship);
+            else grid[r+i][c].setShip(ship);
         }
     }
 
-    public boolean placeShip(int r, int c, int horizontal, ShipType shipType){
-        int shipLength = shipType.getLength();
-
+    public boolean placeShip(int r, int c, int length, int horizontal, Ship ship){
         if(!isValidCoordinates(r, c)) return false;
 
-        if(!placementIsWithinBounds(r, c, shipLength, horizontal)) return false;
+        if(!placementIsWithinBounds(r, c, length, horizontal)) return false;
 
-        if(!isPathClear(r, c, shipLength, horizontal)) return false;
+        if(!isPathClear(r, c, length, horizontal)) return false;
 
-        char id = (char) ('0' + shipType.ordinal());
-
-        drawShipOnGrid(r, c, shipLength, (horizontal == 1), id);
+        drawShipOnGrid(r, c, length, (horizontal == 1), ship);
         return true;
     }
 
-    public char getSymbolAtIndex(int r, int c){
+    public Tile getTileAtIndex(int r, int c){
+        if(!isValidCoordinates(r, c)) return null;
         return grid[r][c];
-    }
-
-    public void setSymbolAtIndex(int r, int c, char symbol){
-        if(!isValidCoordinates(r, c)) return;
-        grid[r][c] = symbol;
     }
 }
