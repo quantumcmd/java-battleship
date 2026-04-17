@@ -104,7 +104,7 @@ public class UserInterface {
 
             System.out.print(r + "  ");
             for (int c = 0; c < BOARD_SIZE; c++) {
-                System.out.print(getTileChar(myOcean.getTileAtIndex(r, c), true) + " ");
+                System.out.print(getTileChar(trackingOcean.getTileAtIndex(r, c), true) + " ");
             }
             System.out.println();
         }
