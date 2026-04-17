@@ -51,22 +51,21 @@ public class Player {
     public AttackResult receiveAttack(int r, int c){
         if(!isValidCoordinates(r, c)) return AttackResult.INVALID;
 
-        char symbol = myOcean.getSymbolAtIndex(r, c);
-        if(symbol >= '0' && symbol <= '4'){
-            myOcean.setSymbolAtIndex(r, c, 'X');
-            int shipIndex = symbol - '0';
-            fleet[shipIndex].takeHit();
+        Tile targetTile = myOcean.getTileAtIndex(r, c);
 
-            Ship sh = fleet[shipIndex];
-            if(sh.isSunk())
+        if(targetTile.isBombed())
+            return AttackResult.ALREADY_SHOT;
+
+        targetTile.fireUpon();
+
+        Ship hitShip = targetTile.getShip();
+        if(hitShip != null){
+            if(hitShip.isSunk())
                 return AttackResult.SUNK;
             else
                 return AttackResult.HIT;
-        } else if(symbol == '~'){
-            myOcean.setSymbolAtIndex(r, c, 'S');
+        } else
             return AttackResult.MISS;
-        }
-        return AttackResult.ALREADY_SHOT;
     }
 
     private boolean isValidCoordinates(int r, int c){
@@ -74,8 +73,10 @@ public class Player {
     }
 
     public void recordShot(int r, int c, boolean wasHit){
-        char symbol = (wasHit) ? 'X' : 'S';
-        trackingOcean.setSymbolAtIndex(r, c, symbol);
+        Tile tile = trackingOcean.getTileAtIndex(r, c);
+        if(wasHit)
+            tile.setShip(new Ship(ShipType.DESTROYER));
+        tile.fireUpon();
     }
 
     public int getScore(){
