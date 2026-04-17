@@ -31,7 +31,7 @@ public class Bot extends Player{
                 int col = random.nextInt(BOARD_SIZE);
                 int bool = random.nextInt(2);
 
-                if(super.getMyOcean().placeShip(row, col, bool, shipType)) placed = true;
+                if(super.getMyOcean().placeShip(row, col, shipType.getLength(), bool, ship)) placed = true;
             }
         }
     }
@@ -44,7 +44,7 @@ public class Bot extends Player{
             int x = random.nextInt(BOARD_SIZE);
             int y = random.nextInt(BOARD_SIZE);
 
-            if(super.getTrackingOcean().getSymbolAtIndex(x, y) == '~'){
+            if(!super.getTrackingOcean().getTileAtIndex(x, y).isBombed()){
                 coords[0] = x;
                 coords[1] = y;
                 validShot = true;
@@ -99,7 +99,7 @@ public class Bot extends Player{
             int[] currentCoords = targetsToCheck.remove(0);
             int x = currentCoords[0];
             int y = currentCoords[1];
-            if(super.getTrackingOcean().getSymbolAtIndex(x, y) == '~')
+            if(!super.getTrackingOcean().getTileAtIndex(x, y).isBombed())
                 return currentCoords;
          }
         return generateRandCoords();
