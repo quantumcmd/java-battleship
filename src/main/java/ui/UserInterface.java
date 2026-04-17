@@ -23,14 +23,14 @@ public class UserInterface {
 
         for(Ship ship : human.getFleet()){
             ShipType shipType = ship.getShipType();
-            printOcean(humanOcean, true);
+            printOcean(humanOcean, false);
 
             boolean placed = false;
             while(!placed){
                 System.out.println("Enter the coordinates for your " + shipType.name() + ". Format: [ROW, COLUMN, TRUE/FALSE(HORIZONTAL)]");
                 String input = scanner.nextLine();
                 int[] values = convertIntoRowAndColumn(input);
-                if(humanOcean.placeShip(values[0], values[1], shipType.getLength(), 
+                if(humanOcean.placeShip(values[0], values[1], shipType.getLength(),
                         values[2], ship)) placed = true;
 
                 else System.out.println("ERROR: Invalid placement, try again");
@@ -140,7 +140,7 @@ public class UserInterface {
             System.out.print(r + "  ");
             for(int c = 0; c < ocean.getOceanLength(); c++){
                 Tile tile = ocean.getTileAtIndex(r, c);
-                System.out.print(getTileChar(tile, hideUnbombedShip));
+                System.out.print(getTileChar(tile, hideUnbombedShip) + " ");
             }
             System.out.println();
         }
