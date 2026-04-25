@@ -2,7 +2,6 @@ package logic;
 
 import model.AttackResult;
 import model.Bot;
-import model.Difficulty;
 import model.Player;
 import ui.UserInterface;
 
