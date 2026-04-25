@@ -96,7 +96,11 @@ public class Game {
             bot.recordShot(botAttack[0], botAttack[1], true);
             bot.addScore(sinkPoints);
             bot.clearHistory();
-        } else if(botResult == AttackResult.HIT){
+
+            return;
+        }
+
+        if(botResult == AttackResult.HIT){
             System.out.println("WARNING! Bot hit your ship at (" + botAttack[0] + ", " + botAttack[1] + ")");
             bot.recordShot(botAttack[0], botAttack[1], true);
             bot.addScore(hitPoints);
