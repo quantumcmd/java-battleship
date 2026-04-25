@@ -1,7 +1,5 @@
 package model;
 
-import java.util.Arrays;
-
 public class Ocean {
     private final Tile[][] grid;
     public static final int BOARD_SIZE = 10;
