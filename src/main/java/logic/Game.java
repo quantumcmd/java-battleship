@@ -95,7 +95,6 @@ public class Game {
             bot.recordShot(botAttack[0], botAttack[1], true);
             bot.addScore(sinkPoints);
             bot.clearHistory();
-
             return;
         }
 
@@ -104,7 +103,10 @@ public class Game {
             bot.recordShot(botAttack[0], botAttack[1], true);
             bot.addScore(hitPoints);
             bot.registerHit(botAttack[0], botAttack[1]);
-        } else if(botResult == AttackResult.MISS){
+            return;
+        }
+
+        if(botResult == AttackResult.MISS){
             System.out.println("PHEW! The bot missed");
             bot.recordShot(botAttack[0], botAttack[1], false);
         }
